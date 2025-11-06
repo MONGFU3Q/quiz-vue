@@ -1,32 +1,32 @@
 <template>
   <div id="app">
-    <nav>
-      <router-link to="/">Home</router-link> |
-      <router-link to="/about">About</router-link>
-    </nav>
-    <router-view/>
+    <el-container>
+      <el-header style="font-size: 40px; background-color: rgb(238, 241, 246)">
+        Quiz后台管理
+      </el-header>
+      
+      <el-container>
+        <el-aside width="200px">
+          <el-menu default-active="1-1" class="el-menu-vertical-demo">
+            <el-submenu index="1">
+              <template #title>
+                <i class="el-icon-setting"></i>
+                <span>系统管理</span>
+              </template>
+              <el-menu-item index="1-1">
+                <router-link to="/user">用户管理</router-link>
+              </el-menu-item>
+              <el-menu-item index="1-2">
+                <router-link to="/question">题目管理</router-link>
+              </el-menu-item>
+            </el-submenu>
+          </el-menu>
+        </el-aside>
+        
+        <el-main>
+          <router-view></router-view>
+        </el-main>
+      </el-container>
+    </el-container>
   </div>
 </template>
-
-<style>
-#app {
-  font-family: Avenir, Helvetica, Arial, sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  text-align: center;
-  color: #2c3e50;
-}
-
-nav {
-  padding: 30px;
-}
-
-nav a {
-  font-weight: bold;
-  color: #2c3e50;
-}
-
-nav a.router-link-exact-active {
-  color: #42b983;
-}
-</style>
